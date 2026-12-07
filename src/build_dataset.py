@@ -74,7 +74,7 @@ def slice_bars(
   return np.stack(windows, axis=0) # tenseur
 
 
-def prepare_groove(
+def build_split_dataset(
     groove_root: Path,
     out_dir: Path,
     bars: int = 2,
@@ -101,6 +101,8 @@ def prepare_groove(
 
       # converti le fichier midi en grille binaire
       grid = midi_to_16th_grid(midi_path, binary=binary)
+      if grid is None:
+        continue
       # crée les fenêtres au même format
       wins = slice_bars(grid, bars=bars, stride_bars=stride_bars)
       if len(wins) > 0:
