@@ -219,5 +219,18 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
+# --- Projet β-VAE Groove (Colab & données) ---
+sample_data/
+data/
+*.zip
+*.mid
+*.midi
+*.wav
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.h5
+
 # Streamlit
 .streamlit/secrets.toml
